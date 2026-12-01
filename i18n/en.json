@@ -52,8 +52,7 @@
   "Dimensione": "Size",
   "Il limite per file è 3 GB.": "The file limit is 3 GB.",
   "Il testo supera 10 MB.": "Pasted text exceeds 10 MB.",
-  "Questo browser può elaborare fino a 1 GB senza archivio locale sincrono.": "This browser can process up to 1 GB without synchronous local storage.",
-  "Spazio locale insufficiente per salvare il risultato.": "There is too little local storage for the result.",
+  "Con questo browser il limite è 1 GB.": "In this browser the limit is 1 GB.",
   "Il lavoro supera il budget di memoria. Disattiva questa opzione": "This job exceeds the memory budget. Disable this option",
   "Memoria esaurita. Riduci il file o le opzioni selezionate.": "Memory exhausted. Reduce the file size or selected options.",
   "Più di due milioni di valori distinti nella colonna": "Over two million distinct values in column",
@@ -66,11 +65,15 @@
   "Dove va il file?": "Where does my file go?",
   "Il browser legge il file sul dispositivo e salva il risultato in locale.": "Your browser reads the file on your device and saves the result locally.",
   "Quanto può essere grande il file?": "How large can my file be?",
-  "Il limite è 3 GB con archivio locale sincrono e 1 GB senza. Mediana, moda e duplicati condividono un budget di memoria di 1,5 GB.": "The limit is 3 GB with synchronous local storage and 1 GB without it. Medians, modes and duplicate detection share a 1.5 GB memory budget.",
+  "Fino a 3 GB. Se il browser non può salvare il risultato su disco, fino a 1 GB. Mediana, moda e duplicati possono usare al massimo 1,5 GB di memoria.": "Up to 3 GB. If the browser cannot save the result to disk, up to 1 GB. Median, mode and duplicate removal can use at most 1.5 GB of memory.",
   "Come apro il risultato in Excel?": "How do I open the result in Excel?",
   "Scegli il separatore di output e attiva il BOM per segnalare la codifica UTF-8 a Excel.": "Choose the output delimiter and enable the BOM to identify UTF-8 for Excel.",
   "Un progetto di VT Studio": "A VT Studio project",
   "Per pulire un file serve JavaScript.": "Enable JavaScript to clean a file.",
   "Pagina non trovata": "Page not found",
-  "Tabulazione": "Tab"
+  "Tabulazione": "Tab",
+  "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "The browser has insufficient space to save the file. Private windows have much less space.",
+  "Tipo": "Type",
+  "Colonna": "Column",
+  "Dettagli": "Details"
 }

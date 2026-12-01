@@ -52,8 +52,7 @@
   "Dimensione": "Dimensione",
   "Il limite per file è 3 GB.": "Il limite per file è 3 GB.",
   "Il testo supera 10 MB.": "Il testo supera 10 MB.",
-  "Questo browser può elaborare fino a 1 GB senza archivio locale sincrono.": "Questo browser può elaborare fino a 1 GB senza archivio locale sincrono.",
-  "Spazio locale insufficiente per salvare il risultato.": "Spazio locale insufficiente per salvare il risultato.",
+  "Con questo browser il limite è 1 GB.": "Con questo browser il limite è 1 GB.",
   "Il lavoro supera il budget di memoria. Disattiva questa opzione": "Il lavoro supera il budget di memoria. Disattiva questa opzione",
   "Memoria esaurita. Riduci il file o le opzioni selezionate.": "Memoria esaurita. Riduci il file o le opzioni selezionate.",
   "Più di due milioni di valori distinti nella colonna": "Più di due milioni di valori distinti nella colonna",
@@ -66,11 +65,15 @@
   "Dove va il file?": "Dove va il file?",
   "Il browser legge il file sul dispositivo e salva il risultato in locale.": "Il browser legge il file sul dispositivo e salva il risultato in locale.",
   "Quanto può essere grande il file?": "Quanto può essere grande il file?",
-  "Il limite è 3 GB con archivio locale sincrono e 1 GB senza. Mediana, moda e duplicati condividono un budget di memoria di 1,5 GB.": "Il limite è 3 GB con archivio locale sincrono e 1 GB senza. Mediana, moda e duplicati condividono un budget di memoria di 1,5 GB.",
+  "Fino a 3 GB. Se il browser non può salvare il risultato su disco, fino a 1 GB. Mediana, moda e duplicati possono usare al massimo 1,5 GB di memoria.": "Fino a 3 GB. Se il browser non può salvare il risultato su disco, fino a 1 GB. Mediana, moda e duplicati possono usare al massimo 1,5 GB di memoria.",
   "Come apro il risultato in Excel?": "Come apro il risultato in Excel?",
   "Scegli il separatore di output e attiva il BOM per segnalare la codifica UTF-8 a Excel.": "Scegli il separatore di output e attiva il BOM per segnalare la codifica UTF-8 a Excel.",
   "Un progetto di VT Studio": "Un progetto di VT Studio",
   "Per pulire un file serve JavaScript.": "Per pulire un file serve JavaScript.",
   "Pagina non trovata": "Pagina non trovata",
-  "Tabulazione": "Tabulazione"
+  "Tabulazione": "Tabulazione",
+  "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.",
+  "Tipo": "Tipo",
+  "Colonna": "Colonna",
+  "Dettagli": "Dettagli"
 }

@@ -1,4 +1,5 @@
-"""Generate the three static pages and their interface dictionaries."""
+"""Generate and validate the three static pages and their dictionaries."""
+
 import datetime
 import html
 import json
@@ -10,79 +11,122 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 ORIGIN = 'https://datacleaner.vtstudio.dev'
-paths = {'en': '/', 'it': '/it/', 'es': '/es/'}
-template = (ROOT / 'src/index.html').read_text()
-keys = json.loads((ROOT / 'tools/strings.json').read_text())
-scripts = '\n'.join(p.read_text() for p in (ROOT / 'src/assets/js').glob('*.mjs'))
-used = set(re.findall(r'{{(\w+)}}', template))
-used.update(k for k in keys if re.search(r'\bt\.' + k + r'\b|[\x22\x27]' + k + r'[\x22\x27]', scripts))
-used.update(['missing', 'modeLimit', 'memory'])
-if set(keys) != used:
+PATHS = {'en': '/', 'it': '/it/', 'es': '/es/'}
+SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  'name': 'Data Cleaner',
+  'applicationCategory': 'UtilitiesApplication',
+  'operatingSystem': 'Web',
+  'isAccessibleForFree': True,
+  'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
+  'publisher': {
+    '@type': 'Organization', 'name': 'VT Studio', 'url': 'https://vtstudio.dev'
+  }
+}
+
+
+def read_locales(template):
+  keys = json.loads((ROOT / 'tools/strings.json').read_text())
+  scripts = '\n'.join(path.read_text() for path in (ROOT / 'src/assets/js').glob('*.mjs'))
+  used = set(re.findall(r'{{(\w+)}}', template))
+  for key in keys:
+    if re.search(rf"""\bstrings\.{key}\b|["']{key}["']""", scripts):
+      used.add(key)
+  used.update(['missing', 'modeLimit', 'memory'])
+  if set(keys) != used:
     raise SystemExit(f'Unmatched translation identifiers: {used ^ set(keys)}')
-locales = {}
-for lang in paths:
+
+  locales = {}
+  for lang in PATHS:
     translations = json.loads((ROOT / f'i18n/{lang}.json').read_text())
-    if set(translations) != set(keys.values()):
-        raise SystemExit(f'{lang}: {set(translations) ^ set(keys.values())}')
-    locales[lang] = {k: translations[v] for k, v in keys.items()}
-if DIST.exists():
-    shutil.rmtree(DIST)
-shutil.copytree(ROOT / 'src/assets', DIST / 'assets')
-shutil.copy(ROOT / 'LICENSE', DIST)
-alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}{path}">' for lang, path in dict(paths, **{'x-default': '/'}).items())
-schema = dict(type='WebApplication', name='Data Cleaner', applicationCategory='UtilitiesApplication', operatingSystem='Web', isAccessibleForFree=True)
-schema['@type'] = schema.pop('type')
-schema.update({'@context': 'https://schema.org', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'publisher': {'@type': 'Organization', 'name': 'VT Studio', 'url': 'https://vtstudio.dev'}})
-sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-for lang, path in paths.items():
+    unmatched = set(translations) ^ set(keys.values())
+    if unmatched:
+      raise SystemExit(f'{lang}: {unmatched}')
+    locales[lang] = {key: translations[source] for key, source in keys.items()}
+  return locales
+
+
+def write_pages(template, locales):
+  alternates = '\n'.join(
+    f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}{path}">'
+    for lang, path in {**PATHS, 'x-default': '/'}.items()
+  )
+  sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+  for lang, path in PATHS.items():
     strings = locales[lang]
     folder = DIST / path.strip('/')
     folder.mkdir(exist_ok=True)
-    page = re.sub(r'{{(\w+)}}', lambda m: html.escape(strings[m[1]]), template)
-    for k, v in dict(lang=lang, url=ORIGIN+path, alternates=alternates, schema=json.dumps(schema), studio='https://vtstudio.dev'+path).items():
-        page = page.replace('@@'+k, v)
+    page = template.replace(f'<a lang="{lang}"', f'<a aria-current="page" lang="{lang}"')
+    page = re.sub(r'{{(\w+)}}', lambda match: html.escape(strings[match[1]]), page)
+    replacements = {
+      'lang': lang, 'url': ORIGIN + path, 'alternates': alternates,
+      'schema': json.dumps(SCHEMA), 'studio': 'https://vtstudio.dev' + path,
+    }
+    for key, value in replacements.items():
+      page = page.replace('@@' + key, value)
     (folder / 'index.html').write_text(page)
-    (DIST / f'assets/js/{lang}.mjs').write_text('export default '+json.dumps(strings, ensure_ascii=False)+'\n')
+    dictionary = json.dumps(strings, ensure_ascii=False, indent=2)
+    (DIST / f'assets/js/{lang}.mjs').write_text(f'export default {dictionary};\n')
     url = ET.SubElement(sitemap, 'url')
-    ET.SubElement(url, 'loc').text = ORIGIN+path
+    ET.SubElement(url, 'loc').text = ORIGIN + path
     ET.SubElement(url, 'lastmod').text = datetime.date.today().isoformat()
-ET.ElementTree(sitemap).write(DIST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
-(DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
-(DIST / '404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>404</title><h1>'+locales['en']['missing']+'</h1><a href="/">Data Cleaner</a></html>')
-if (ROOT / 'src/og.png').exists():
-    shutil.copy(ROOT / 'src/og.png', DIST)
-else:
-    print('Warning: og.png missing')
+  ET.ElementTree(sitemap).write(DIST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
-# Check the complete local dependency graph, including runtime-selected modules.
-references = {DIST / name for name in ('robots.txt', 'sitemap.xml', '404.html')}
-references.update(DIST / paths[lang].strip('/') / 'index.html' for lang in paths)
-references.update(DIST / f'assets/js/{lang}.mjs' for lang in paths)
-if (DIST / 'og.png').is_file():
+
+def validate_references():
+  references = {DIST / name for name in ('robots.txt', 'sitemap.xml', '404.html')}
+  references.update(DIST / path.strip('/') / 'index.html' for path in PATHS.values())
+  references.update(DIST / f'assets/js/{lang}.mjs' for lang in PATHS)
+  if (DIST / 'og.png').is_file():
     references.add(DIST / 'og.png')
-pending = list(references)
-while pending:
+  patterns = {
+    '.html': r'(?:href|src)="([^"]+)"',
+    '.css': r'url\(([^)]+)\)',
+    '.mjs': r"""(?:from\s+|new URL\(\s*)['"]([^'"]+)['"]""",
+  }
+  pending = list(references)
+  while pending:
     page = pending.pop()
-    if page.suffix == '.html':
-        urls = re.findall(r'(?:href|src)="([^"]+)"', page.read_text())
-    elif page.suffix == '.css':
-        urls = re.findall(r'url\(([^)]+)\)', page.read_text())
-    elif page.suffix == '.mjs':
-        urls = re.findall(r"(?:from |new URL\()'([^']+)'", page.read_text())
-    else:
+    if page.suffix not in patterns:
+      continue
+    for target in re.findall(patterns[page.suffix], page.read_text()):
+      if target.startswith('https://'):
         continue
-    for target in urls:
-        if target.startswith('https://'):
-            continue
-        dest = (DIST / target[1:] if target.startswith('/') else page.parent / target).resolve()
-        if dest.is_dir():
-            dest /= 'index.html'
-        if not dest.is_file():
-            raise SystemExit(f'Missing local reference in {page.name}: {target}')
-        if dest not in references:
-            references.add(dest)
-            pending.append(dest)
-unused = {p for p in DIST.rglob('*') if p.is_file()} - references
-if unused:
+      base = DIST if target.startswith('/') else page.parent
+      dest = (base / target.lstrip('/')).resolve()
+      if dest.is_dir():
+        dest /= 'index.html'
+      if not dest.is_file():
+        raise SystemExit(f'Missing local reference in {page.name}: {target}')
+      if dest not in references:
+        references.add(dest)
+        pending.append(dest)
+  unused = {path for path in DIST.rglob('*') if path.is_file()} - references
+  if unused:
     raise SystemExit(f'Unreferenced files: {unused}')
-print('Built 3 languages in dist/')
+
+
+def build():
+  template = (ROOT / 'src/index.html').read_text()
+  locales = read_locales(template)
+  if DIST.exists():
+    shutil.rmtree(DIST)
+  shutil.copytree(ROOT / 'src/assets', DIST / 'assets')
+  shutil.copy(ROOT / 'LICENSE', DIST)
+  write_pages(template, locales)
+  (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
+  (DIST / '404.html').write_text(
+    '<!doctype html><html lang="en"><meta charset="utf-8"><title>404</title>'
+    f'<h1>{locales["en"]["missing"]}</h1><a href="/">Data Cleaner</a></html>'
+  )
+  if (ROOT / 'src/og.png').exists():
+    shutil.copy(ROOT / 'src/og.png', DIST)
+  else:
+    print('Warning: og.png missing')
+  validate_references()
+  print('Built 3 languages in dist/')
+
+
+if __name__ == '__main__':
+  build()

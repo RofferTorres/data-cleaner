@@ -52,8 +52,7 @@
   "Dimensione": "Tamaño",
   "Il limite per file è 3 GB.": "El límite por archivo es de 3 GB.",
   "Il testo supera 10 MB.": "El texto supera los 10 MB.",
-  "Questo browser può elaborare fino a 1 GB senza archivio locale sincrono.": "Este navegador admite hasta 1 GB sin almacenamiento local síncrono.",
-  "Spazio locale insufficiente per salvare il risultato.": "Falta espacio local para guardar el resultado.",
+  "Con questo browser il limite è 1 GB.": "En este navegador el límite es de 1 GB.",
   "Il lavoro supera il budget di memoria. Disattiva questa opzione": "La tarea supera el límite de memoria. Desactiva esta opción",
   "Memoria esaurita. Riduci il file o le opzioni selezionate.": "Memoria agotada. Reduce el archivo o las opciones seleccionadas.",
   "Più di due milioni di valori distinti nella colonna": "Más de dos millones de valores distintos en la columna",
@@ -66,11 +65,15 @@
   "Dove va il file?": "¿Adónde va mi archivo?",
   "Il browser legge il file sul dispositivo e salva il risultato in locale.": "El navegador lee el archivo en tu dispositivo y guarda el resultado localmente.",
   "Quanto può essere grande il file?": "¿Qué tamaño puede tener el archivo?",
-  "Il limite è 3 GB con archivio locale sincrono e 1 GB senza. Mediana, moda e duplicati condividono un budget di memoria di 1,5 GB.": "El límite es de 3 GB con almacenamiento local síncrono y de 1 GB sin él. Las medianas, modas y la detección de duplicados comparten 1,5 GB de memoria.",
+  "Fino a 3 GB. Se il browser non può salvare il risultato su disco, fino a 1 GB. Mediana, moda e duplicati possono usare al massimo 1,5 GB di memoria.": "Hasta 3 GB. Si el navegador no puede guardar el resultado en disco, hasta 1 GB. La mediana, la moda y los duplicados pueden usar como máximo 1,5 GB de memoria.",
   "Come apro il risultato in Excel?": "¿Cómo abro el resultado en Excel?",
   "Scegli il separatore di output e attiva il BOM per segnalare la codifica UTF-8 a Excel.": "Elige el delimitador de salida y activa el BOM para que Excel reconozca UTF-8.",
   "Un progetto di VT Studio": "Un proyecto de VT Studio",
   "Per pulire un file serve JavaScript.": "Activa JavaScript para limpiar un archivo.",
   "Pagina non trovata": "Página no encontrada",
-  "Tabulazione": "Tabulación"
+  "Tabulazione": "Tabulación",
+  "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "El navegador no tiene suficiente espacio para guardar el archivo. Las ventanas privadas tienen mucho menos espacio.",
+  "Tipo": "Tipo",
+  "Colonna": "Columna",
+  "Dettagli": "Detalles"
 }

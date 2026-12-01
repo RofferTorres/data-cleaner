@@ -6,7 +6,7 @@ This is a static rewrite of [RofferTorres/Data_cleaner_WebAPP](https://github.co
 
 ## Limits and browser support
 
-Use a current Chromium, Safari or Firefox browser over HTTPS or loopback. The engine requires module workers, streaming Blob reads, TextDecoderStream and typed arrays. In a worker with synchronous Origin Private File System access, the input limit is 3 GB (decimal). Without it, the worker collects output chunks in Blobs and accepts inputs up to 1 GB. Storage restrictions, available quota and memory vary by browser and private browsing mode. The quota check reserves an estimated 110% of input size. Output expansion can still exhaust storage.
+Tested in Chromium (Chrome, Edge). Safari and Firefox support the required APIs but have not been tested yet. The page must be served over HTTPS or loopback. The engine requires module workers, streaming Blob reads, TextDecoderStream and typed arrays. In a worker with synchronous Origin Private File System access, the input limit is 3 GB (decimal). Without it, the worker collects output chunks in Blobs and accepts inputs up to 1 GB. Storage restrictions, available quota and memory vary by browser and private browsing mode. The quota check reserves an estimated 110% of input size. Output expansion can still exhaust storage.
 
 Only statistical fills need a separate analysis pass. Statistics use retained input records before duplicate removal, excluding the header and skipped rows. Empty or nonnumeric observations do not contribute to numeric statistics. Column type, decimal convention and precision come from the sample. Choose a decimal separator manually for ambiguous values. Ragged rows keep their original field count. Reported row totals include the header, and fill counts include fields filled before duplicate removal.
 
@@ -43,3 +43,9 @@ The benchmark reads the file as a disk-backed Blob, runs the same cleaning engin
 - `dist/` contains generated static files.
 
 Licensed under the [MIT License](LICENSE).
+
+Within `src/assets/js/`, `app.mjs` manages the interface and worker lifecycle.
+`worker.mjs` samples input, stores the result and reports progress.
+`sample.mjs` detects encoding, delimiter and column types. Both sampling and
+cleaning use the streaming CSV parser in `parser.mjs`. The cleaning passes and
+statistics live in `engine.mjs`, which uses `hash.mjs` for duplicate detection.
