@@ -1,0 +1,25 @@
+name: datacleaner
+
+services:
+  site:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+    image: datacleaner-web
+    container_name: datacleaner-web
+    restart: unless-stopped
+    mem_limit: 64m
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      infra_edge:
+        aliases: [datacleaner-web]
+
+networks:
+  infra_edge:
+    external: true

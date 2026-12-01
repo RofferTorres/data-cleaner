@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="@@lang"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Cleaner · {{options}}</title>
+<meta name="description" content="{{intro}}"><link rel="canonical" href="@@url">@@alternates
+<meta property="og:type" content="website"><meta property="og:title" content="Data Cleaner · {{options}}"><meta property="og:description" content="{{intro}}"><meta property="og:url" content="@@url"><meta property="og:image" content="https://datacleaner.vtstudio.dev/og.png">
+<script type="application/ld+json">@@schema</script><link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/js/app.mjs"></script></head>
+<body><header><b>VT Studio</b><nav aria-label="Languages"><a lang="en" href="/">English</a> <a lang="it" href="/it/">Italiano</a> <a lang="es" href="/es/">Español</a></nav></header>
+<main><h1>Data Cleaner</h1><p class="lead">{{intro}}</p>
+<noscript>{{js}}</noscript><label id="drop">{{upload}}<input id="file" type="file" accept=".csv,.tsv,.txt"></label>
+<details><summary>{{paste}}</summary><label>{{paste}}<textarea id="paste"></textarea></label><button id="use">{{use}}</button></details>
+<fieldset id="settings" hidden><legend>{{options}}</legend><div class="controls">
+<label>{{encoding}}<select id="encoding"></select></label><label>{{separator}}<select id="separator"></select></label><label>{{output}}<select id="output"><option value="">{{same}}</option></select></label>
+<label><input id="header" type="checkbox" checked>{{header}}</label><label><input id="trim" type="checkbox" checked>{{trim}}</label><label><input id="skipEmpty" type="checkbox" checked>{{skipEmpty}}</label>
+<label>{{head}}<input id="head" type="number" min="0" value="0"></label><label>{{tail}}<input id="tail" type="number" min="0" value="0"></label>
+<label><input id="dedupe" type="checkbox">{{dedupe}}</label><label><input id="bom" type="checkbox">{{bom}}</label></div>
+<h2>{{preview}}</h2><div class="scroll" tabindex="0"><table id="preview"></table></div><div id="columns"></div><button id="run">{{run}}</button></fieldset>
+<section><h2>{{how}}</h2><p>{{guide}}</p><p>{{guide2}}</p><h2>FAQ</h2><details><summary>{{q1}}</summary><p>{{a1}}</p></details><details><summary>{{q2}}</summary><p>{{a2}}</p></details><details><summary>{{q3}}</summary><p>{{a3}}</p></details></section></main>
+<footer><a href="@@studio">{{project}}</a> · <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a> · <a href="/LICENSE">MIT</a></footer>
+<aside aria-live="polite" id="toast" hidden><p id="status"></p><button id="cancel">{{cancel}}</button> <button id="notify">{{notify}}</button><a id="download" hidden>{{download}}</a> <button id="close" hidden>{{close}}</button></aside><aside role="alert" tabindex="0" id="error" hidden></aside></body></html>

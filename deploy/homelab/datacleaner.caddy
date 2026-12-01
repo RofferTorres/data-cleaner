@@ -1,0 +1,13 @@
+# Copied to /opt/stacks/infra/caddy/sites/datacleaner.caddy by deploy/homelab/deploy.sh.
+# The infra Caddy runs with "auto_https off": Cloudflare terminates TLS and the tunnel delivers plain HTTP.
+
+http://datacleaner.vtstudio.dev {
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+	# The tunnel always speaks HTTP to Caddy: X-Forwarded-Proto says what the visitor used.
+	@plain_http header X-Forwarded-Proto http
+	redir @plain_http https://datacleaner.vtstudio.dev{uri} permanent
+
+	reverse_proxy datacleaner-web:8080
+}
+
