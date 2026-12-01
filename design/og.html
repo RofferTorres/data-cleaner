@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Social card, 1200 x 630. Needs app-en.png from design/capture.cjs next to this file.
+     Render: Playwright screenshot of this page at 1200 x 630, saved as src/og.png. -->
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url("../src/assets/fonts/archivo-latin.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #ecece6; color: #121810; font-family: Archivo, sans-serif; position: relative; }
+  .text { position: absolute; left: 72px; top: 68px; bottom: 64px; width: 560px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { font-size: 24px; font-weight: 700; }
+  h1 { font-size: 96px; font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; }
+  p { margin-top: 26px; font-size: 32px; line-height: 1.2; color: #4a4a44; }
+  .foot { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; }
+  .foot i { width: 34px; height: 4px; background: #a8070c; }
+  .shot { position: absolute; left: 680px; top: 92px; width: 900px; height: 600px; background: url("app-en.png") 0 0 / 1440px auto no-repeat; box-shadow: 0 18px 60px #12181026; }
+</style>
+<body>
+  <div class="shot"></div>
+  <div class="text">
+    <div class="brand">VT Studio</div>
+    <div>
+      <h1>Data Cleaner</h1>
+      <p>Clean CSV files up to 3&nbsp;GB. Your data stays on your device.</p>
+    </div>
+    <div class="foot"><i></i>datacleaner.vtstudio.dev · open source</div>
+  </div>
+</body>
