@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pubblica VT Studio sulla homelab, dal Mac, dalla cartella site/:
+# Pubblica Data Cleaner sulla homelab, dal Mac, dalla cartella datacleaner/:
 #
 #   deploy/homelab/deploy.sh
 #
@@ -22,7 +22,7 @@ python3 "$SITE_DIR/tools/build.py" >/dev/null
 echo "→ invio i sorgenti a $HOMELAB:$STACK_DIR"
 ssh "$HOMELAB" "set -e; mkdir -p '$STACK_DIR'; rm -rf '$STACK_DIR/incoming'; mkdir -p '$STACK_DIR/incoming'"
 (cd "$SITE_DIR" && COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata \
-  --exclude ./dist --exclude ./.git --exclude ./fixtures --exclude .DS_Store --exclude __pycache__ -czf - .) \
+  --exclude ./dist --exclude ./.git --exclude ./fixtures --exclude ./design --exclude .DS_Store --exclude __pycache__ -czf - .) \
   | ssh "$HOMELAB" "tar -xzf - --warning=no-unknown-keyword -C '$STACK_DIR/incoming'"
 
 ssh "$HOMELAB" "STACK_DIR='$STACK_DIR' bash -s" <<'REMOTE'
