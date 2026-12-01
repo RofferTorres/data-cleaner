@@ -8,7 +8,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
+      # The build needs only the standard library: the runner's python3 is enough.
       - run: make test build
