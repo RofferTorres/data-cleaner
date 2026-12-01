@@ -2,7 +2,7 @@
 
 Clean delimited CSV, TSV or TXT files in your browser. Drop a file or paste up to 10 MB of text. Inspect up to 100 sample records, check the encoding and separators, then select cleaning operations. The tool trims spaces, skips records, fills empty fields, changes letter case and removes duplicate cleaned rows. The download is UTF-8 CSV with a configurable delimiter and optional BOM.
 
-This is a static rewrite of [RofferTorres/Data_cleaner_WebAPP](https://github.com/RofferTorres/Data_cleaner_WebAPP). The application runs on the device. It has no upload endpoint, telemetry, runtime packages or external fonts. To verify this, open the Network panel in developer tools, load the page, then process a file. Loading the tool requests local static assets. Processing and downloading the result require no outbound data request.
+This is a from-scratch rewrite of a 2024 Django prototype, as a static site. The application runs on the device. It has no upload endpoint, telemetry, runtime packages or external fonts. To verify this, open the Network panel in developer tools, load the page, then process a file. Loading the tool requests local static assets. Processing and downloading the result require no outbound data request.
 
 ## Limits and browser support
 
