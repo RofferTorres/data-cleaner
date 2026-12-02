@@ -1,13 +1,5 @@
 {
   "Pulisci file CSV, TSV e TXT fino a 3 GB. I dati restano sul tuo dispositivo.": "Pulisci file CSV, TSV e TXT fino a 3 GB. I dati restano sul tuo dispositivo.",
-  "Trascina qui il file": "Trascina qui il file",
-  "CSV, TSV o TXT fino a 3 GB": "CSV, TSV o TXT fino a 3 GB",
-  "Scegli un file": "Scegli un file",
-  "Prova con un file di esempio": "Prova con un file di esempio",
-  "clienti.csv": "clienti.csv",
-  "Lettura": "Lettura",
-  "File pulito": "File pulito",
-  "Colonne": "Colonne",
   "Incolla testo (massimo 10 MB)": "Incolla testo (massimo 10 MB)",
   "Usa il testo": "Usa il testo",
   "Anteprima": "Anteprima",
@@ -82,5 +74,15 @@
   "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.",
   "Tipo": "Tipo",
   "Colonna": "Colonna",
-  "Dettagli": "Dettagli"
+  "Dettagli": "Dettagli",
+  "CHI SIAMO": "CHI SIAMO",
+  "GUIDA": "GUIDA",
+  "Dati CSV": "Dati CSV",
+  "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00",
+  "Trascina un file valido. Incolla un CSV o": "Trascina un file valido. Incolla un CSV o",
+  "sfoglia": "sfoglia",
+  "ANTEPRIMA": "ANTEPRIMA",
+  "PULISCI": "PULISCI",
+  "Dati grezzi": "Dati grezzi",
+  "Metodo di pulizia per colonna": "Metodo di pulizia per colonna"
 }

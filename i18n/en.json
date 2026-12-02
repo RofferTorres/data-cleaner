@@ -1,13 +1,5 @@
 {
   "Pulisci file CSV, TSV e TXT fino a 3 GB. I dati restano sul tuo dispositivo.": "Clean CSV, TSV and TXT files up to 3 GB. Your data stays on your device.",
-  "Trascina qui il file": "Drop your file here",
-  "CSV, TSV o TXT fino a 3 GB": "CSV, TSV or TXT up to 3 GB",
-  "Scegli un file": "Choose a file",
-  "Prova con un file di esempio": "Try a sample file",
-  "clienti.csv": "customers.csv",
-  "Lettura": "Reading",
-  "File pulito": "Clean file",
-  "Colonne": "Columns",
   "Incolla testo (massimo 10 MB)": "Paste text (up to 10 MB)",
   "Usa il testo": "Use pasted text",
   "Anteprima": "Preview",
@@ -82,5 +74,15 @@
   "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "The browser has insufficient space to save the file. Private windows have much less space.",
   "Tipo": "Type",
   "Colonna": "Column",
-  "Dettagli": "Details"
+  "Dettagli": "Details",
+  "CHI SIAMO": "ABOUT US",
+  "GUIDA": "LEARN",
+  "Dati CSV": "CSV Data",
+  "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "name;surname;city;amount\nJane;Smith;London;1250.00",
+  "Trascina un file valido. Incolla un CSV o": "Drop a valid file. Paste in a CSV or",
+  "sfoglia": "browse",
+  "ANTEPRIMA": "PREVIEW",
+  "PULISCI": "PROCESS",
+  "Dati grezzi": "Raw Data Table",
+  "Metodo di pulizia per colonna": "Cleaning method per column"
 }

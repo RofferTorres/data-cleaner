@@ -92,7 +92,7 @@ def validate_references():
       continue
     for target in re.findall(patterns[page.suffix], page.read_text()):
       target = target.strip('\'"')
-      if target.startswith(('https://', 'data:')):
+      if target.startswith(('https://', 'data:', '#')):
         continue
       base = DIST if target.startswith('/') else page.parent
       dest = (base / target.lstrip('/')).resolve()

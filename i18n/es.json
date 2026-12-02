@@ -1,13 +1,5 @@
 {
   "Pulisci file CSV, TSV e TXT fino a 3 GB. I dati restano sul tuo dispositivo.": "Limpia archivos CSV, TSV y TXT de hasta 3 GB. Los datos se quedan en tu dispositivo.",
-  "Trascina qui il file": "Suelta aquí tu archivo",
-  "CSV, TSV o TXT fino a 3 GB": "CSV, TSV o TXT de hasta 3 GB",
-  "Scegli un file": "Elige un archivo",
-  "Prova con un file di esempio": "Prueba un archivo de ejemplo",
-  "clienti.csv": "clientes.csv",
-  "Lettura": "Lectura",
-  "File pulito": "Archivo limpio",
-  "Colonne": "Columnas",
   "Incolla testo (massimo 10 MB)": "Pega texto (hasta 10 MB)",
   "Usa il testo": "Usar el texto",
   "Anteprima": "Vista previa",
@@ -82,5 +74,15 @@
   "Il browser ha spazio insufficiente per salvare il file. Le finestre private hanno molto meno spazio.": "El navegador no tiene suficiente espacio para guardar el archivo. Las ventanas privadas tienen mucho menos espacio.",
   "Tipo": "Tipo",
   "Colonna": "Columna",
-  "Dettagli": "Detalles"
+  "Dettagli": "Detalles",
+  "CHI SIAMO": "QUIÉNES SOMOS",
+  "GUIDA": "GUÍA",
+  "Dati CSV": "Datos CSV",
+  "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "nombre;apellido;ciudad;importe\nLucía;García;Madrid;1250,00",
+  "Trascina un file valido. Incolla un CSV o": "Suelta un archivo válido. Pega un CSV o",
+  "sfoglia": "explora",
+  "ANTEPRIMA": "VISTA PREVIA",
+  "PULISCI": "PROCESAR",
+  "Dati grezzi": "Datos sin procesar",
+  "Metodo di pulizia per colonna": "Método de limpieza por columna"
 }

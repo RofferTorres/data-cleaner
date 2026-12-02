@@ -31,6 +31,7 @@ let file,
   name,
   start,
   reveal = false,
+  autorun = false,
   version = 0;
 const root = () => navigator.storage.getDirectory();
 async function remove(entryName) {
@@ -98,6 +99,7 @@ function stop() {
   return remove(old);
 }
 function error(msg) {
+  autorun = false;
   stop().catch(() => {});
   const [key, ...detail] = String(msg).split('|');
   const known = Object.hasOwn(strings, key);
@@ -235,7 +237,11 @@ function showSample(sample) {
   element('toast').hidden = true;
   document.title = title;
   // After a new file, bring the options into view; option changes keep the scroll position.
-  if (reveal) {
+  if (autorun) {
+    autorun = false;
+    reveal = false;
+    queueMicrotask(() => element('run').click());
+  } else if (reveal) {
     reveal = false;
     element('settings').scrollIntoView({
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -385,21 +391,29 @@ element('drop').ondrop = (event) => {
   element('drop').classList.remove('dragging');
   choose(event.dataTransfer.files[0]);
 };
-element('sample').onclick = async (event) => {
-  // Without JavaScript the link downloads the sample; with it, the sample is cleaned in place.
-  event.preventDefault();
-  try {
-    const response = await fetch(event.currentTarget.href);
-    if (!response.ok) throw new Error(response.status);
-    choose(new File([await response.blob()], strings.sampleFile, { type: 'text/csv' }));
-  } catch {
-    error('fail');
+// Preview: the pasted text if there is any, otherwise the chosen file, otherwise open the file picker.
+element('use').onclick = () => {
+  const text = element('paste').value;
+  if (text.trim()) {
+    const inputFile = new Blob([text]);
+    if (inputFile.size > 1e7) error('pasteLimit');
+    else choose(inputFile, true);
+  } else if (file) choose(file);
+  else element('file').click();
+};
+// Process: clean straight away when the preview is ready, otherwise preview first and clean after it.
+element('process').onclick = () => {
+  if (info && !worker && !element('settings').disabled) element('run').click();
+  else {
+    autorun = true;
+    element('use').click();
   }
 };
-element('use').onclick = () => {
-  const inputFile = new Blob([element('paste').value]);
-  if (inputFile.size > 1e7) error('pasteLimit');
-  else choose(inputFile, true);
+element('browse').onkeydown = (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    element('file').click();
+  }
 };
 for (const key of [
   'encoding',
@@ -410,6 +424,7 @@ for (const key of [
   'trim',
 ])
   element(key).onchange = () =>
+    file &&
     launch('sample', {
       ...readOptions(),
       encoding: element('encoding').value,

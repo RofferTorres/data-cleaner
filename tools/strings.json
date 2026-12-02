@@ -1,13 +1,5 @@
 {
   "intro": "Pulisci file CSV, TSV e TXT fino a 3 GB. I dati restano sul tuo dispositivo.",
-  "dropHere": "Trascina qui il file",
-  "formats": "CSV, TSV o TXT fino a 3 GB",
-  "choose": "Scegli un file",
-  "sample": "Prova con un file di esempio",
-  "sampleFile": "clienti.csv",
-  "readGroup": "Lettura",
-  "outGroup": "File pulito",
-  "columnsTitle": "Colonne",
   "paste": "Incolla testo (massimo 10 MB)",
   "use": "Usa il testo",
   "preview": "Anteprima",
@@ -82,5 +74,15 @@
   "tab": "Tabulazione",
   "type": "Tipo",
   "columnName": "Colonna",
-  "details": "Dettagli"
+  "details": "Dettagli",
+  "about": "CHI SIAMO",
+  "learn": "GUIDA",
+  "pasteLabel": "Dati CSV",
+  "placeholder": "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00",
+  "dropText": "Trascina un file valido. Incolla un CSV o",
+  "browse": "sfoglia",
+  "previewButton": "ANTEPRIMA",
+  "processButton": "PULISCI",
+  "rawTable": "Dati grezzi",
+  "fillTitle": "Metodo di pulizia per colonna"
 }
