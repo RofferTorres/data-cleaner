@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Data Cleaner · {{options}}</title>
     <meta name="description" content="{{intro}}" />
+    <meta name="theme-color" content="#0a7273" />
     <link rel="canonical" href="@@url" />
     @@alternates
     <meta property="og:type" content="website" />
@@ -22,122 +23,165 @@
     <script type="module" src="/assets/js/app.mjs"></script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="@@studio">VT Studio</a>
-      <nav aria-label="Languages">
-        <a lang="en" href="/">English</a>
-        <a lang="it" href="/it/">Italiano</a>
-        <a lang="es" href="/es/">Español</a>
-      </nav>
+    <header class="bar">
+      <div class="wrap bar__in">
+        <a class="brand" href="@@studio">VT Studio</a>
+        <nav aria-label="Languages">
+          <a lang="en" href="/">English</a>
+          <a lang="it" href="/it/">Italiano</a>
+          <a lang="es" href="/es/">Español</a>
+        </nav>
+      </div>
     </header>
     <main>
-      <h1>Data Cleaner</h1>
-      <p class="lead">{{intro}}</p>
-      <noscript>{{js}}</noscript>
-      <label id="drop">
-        {{upload}}
-        <span class="file-info">
-          <span id="selected"></span>
-          <small id="fileSize"></small>
-        </span>
-        <input id="file" type="file" accept=".csv,.tsv,.txt" />
-      </label>
-      <details>
-        <summary>{{paste}}</summary>
-        <label>
-          {{paste}}
-          <textarea id="paste"></textarea>
-        </label>
-        <button id="use">{{use}}</button>
-      </details>
-      <fieldset id="settings" hidden>
-        <legend>{{options}}</legend>
-        <div class="controls">
-          <label>
-            {{encoding}}
-            <select id="encoding"></select>
-          </label>
-          <label>
-            {{separator}}
-            <select id="separator"></select>
-          </label>
-          <label>
-            {{output}}
-            <select id="output">
-              <option value="">{{same}}</option>
-            </select>
-          </label>
-          <label>
-            <input id="header" type="checkbox" checked />
-            {{header}}
-          </label>
-          <label>
-            <input id="trim" type="checkbox" checked />
-            {{trim}}
-          </label>
-          <label>
-            <input id="skipEmpty" type="checkbox" checked />
-            {{skipEmpty}}
-          </label>
-          <label>
-            {{head}}
-            <input id="head" type="number" min="0" value="0" />
-          </label>
-          <label>
-            {{tail}}
-            <input id="tail" type="number" min="0" value="0" />
-          </label>
-          <label>
-            <input id="dedupe" type="checkbox" />
-            {{dedupe}}
-          </label>
-          <label>
-            <input id="bom" type="checkbox" />
-            {{bom}}
-          </label>
+      <section class="bench">
+        <div class="wrap bench__grid">
+          <div class="bench__intro">
+            <h1>Data Cleaner</h1>
+            <p class="lead">{{intro}}</p>
+            <noscript>{{js}}</noscript>
+          </div>
+          <div class="bench__input">
+            <label id="drop">
+              <span class="drop__title">{{dropHere}}</span>
+              <span class="drop__hint">{{formats}}</span>
+              <span class="button button--yellow">{{choose}}</span>
+              <span class="file-info">
+                <span id="selected"></span>
+                <small id="fileSize"></small>
+              </span>
+              <input id="file" type="file" accept=".csv,.tsv,.txt" />
+            </label>
+            <div class="bench__alt">
+              <a id="sample" class="button button--line" href="/assets/samples/@@lang/{{sampleFile}}" download>{{sample}}</a>
+              <details class="paste">
+                <summary>{{paste}}</summary>
+                <label>
+                  <span class="sr-only">{{paste}}</span>
+                  <textarea id="paste" spellcheck="false"></textarea>
+                </label>
+                <button id="use" class="button button--yellow" type="button">{{use}}</button>
+              </details>
+            </div>
+          </div>
         </div>
-        <h2>{{preview}}</h2>
-        <div class="scroll" tabindex="0"><table id="preview"></table></div>
-        <table id="columns">
-          <thead>
-            <tr>
-              <th>{{columnName}}</th>
-              <th>{{type}}</th>
-              <th>{{empty}}</th>
-              <th>{{decimal}}</th>
-              <th>{{fill}}</th>
-              <th>{{casing}}</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <button id="run">{{run}}</button>
+      </section>
+
+      <fieldset id="settings" class="results" hidden>
+        <legend class="sr-only">{{options}}</legend>
+        <div class="wrap">
+          <h2 class="results__title" aria-hidden="true">{{options}}</h2>
+          <div class="groups">
+            <div class="group">
+              <h3>{{readGroup}}</h3>
+              <label>
+                {{encoding}}
+                <select id="encoding"></select>
+              </label>
+              <label>
+                {{separator}}
+                <select id="separator"></select>
+              </label>
+              <div class="pair">
+                <label>
+                  {{head}}
+                  <input id="head" type="number" min="0" value="0" />
+                </label>
+                <label>
+                  {{tail}}
+                  <input id="tail" type="number" min="0" value="0" />
+                </label>
+              </div>
+              <label class="check">
+                <input id="header" type="checkbox" checked />
+                {{header}}
+              </label>
+              <label class="check">
+                <input id="skipEmpty" type="checkbox" checked />
+                {{skipEmpty}}
+              </label>
+            </div>
+            <div class="group">
+              <h3>{{cleaning}}</h3>
+              <label class="check">
+                <input id="trim" type="checkbox" checked />
+                {{trim}}
+              </label>
+              <label class="check">
+                <input id="dedupe" type="checkbox" />
+                {{dedupe}}
+              </label>
+            </div>
+            <div class="group">
+              <h3>{{outGroup}}</h3>
+              <label>
+                {{output}}
+                <select id="output">
+                  <option value="">{{same}}</option>
+                </select>
+              </label>
+              <label class="check">
+                <input id="bom" type="checkbox" />
+                {{bom}}
+              </label>
+            </div>
+          </div>
+          <h2>{{preview}}</h2>
+          <div class="scroll" tabindex="0"><table id="preview"></table></div>
+          <h2>{{columnsTitle}}</h2>
+          <table id="columns">
+            <thead>
+              <tr>
+                <th>{{columnName}}</th>
+                <th>{{type}}</th>
+                <th>{{empty}}</th>
+                <th>{{decimal}}</th>
+                <th>{{fill}}</th>
+                <th>{{casing}}</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <button id="run" class="button button--yellow button--big" type="button">{{run}}</button>
+        </div>
       </fieldset>
-      <section>
-        <h2>{{how}}</h2>
-        <p>{{guide}}</p>
-        <p>{{guide2}}</p>
-        <h2>FAQ</h2>
-        <details>
-          <summary>{{q1}}</summary>
-          <p>{{a1}}</p>
-        </details>
-        <details>
-          <summary>{{q2}}</summary>
-          <p>{{a2}}</p>
-        </details>
-        <details>
-          <summary>{{q3}}</summary>
-          <p>{{a3}}</p>
-        </details>
+
+      <section class="guide">
+        <div class="wrap guide__grid">
+          <div>
+            <h2>{{how}}</h2>
+            <p>{{guide}}</p>
+            <p>{{guide2}}</p>
+          </div>
+          <div>
+            <h2>FAQ</h2>
+            <details>
+              <summary>{{q1}}</summary>
+              <p>{{a1}}</p>
+            </details>
+            <details>
+              <summary>{{q2}}</summary>
+              <p>{{a2}}</p>
+            </details>
+            <details>
+              <summary>{{q3}}</summary>
+              <p>{{a3}}</p>
+            </details>
+          </div>
+        </div>
       </section>
     </main>
-    <footer>
-      <a href="@@studio">{{project}}</a>
-      ·
-      <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a>
-      ·
-      <a href="/LICENSE">MIT</a>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__name">Data Cleaner</p>
+        <p>
+          <a href="@@studio">{{project}}</a>
+          ·
+          <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a>
+          ·
+          <a href="/LICENSE">MIT</a>
+        </p>
+      </div>
     </footer>
     <aside aria-live="polite" id="toast" hidden>
       <strong id="headline"></strong>
@@ -147,10 +191,12 @@
         <summary>{{details}}</summary>
         <ul></ul>
       </details>
-      <button id="cancel">{{cancel}}</button>
-      <button id="notify">{{notify}}</button>
-      <a id="download" hidden>{{download}}</a>
-      <button id="close" hidden>{{close}}</button>
+      <div class="toast__actions">
+        <button id="cancel" class="button button--quiet" type="button">{{cancel}}</button>
+        <button id="notify" class="button button--quiet" type="button">{{notify}}</button>
+        <a id="download" class="button button--yellow" hidden>{{download}}</a>
+        <button id="close" class="button button--quiet" type="button" hidden>{{close}}</button>
+      </div>
     </aside>
   </body>
 </html>

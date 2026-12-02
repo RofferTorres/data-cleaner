@@ -30,6 +30,7 @@ let file,
   url,
   name,
   start,
+  reveal = false,
   version = 0;
 const root = () => navigator.storage.getDirectory();
 async function remove(entryName) {
@@ -233,6 +234,14 @@ function showSample(sample) {
   element('settings').disabled = false;
   element('toast').hidden = true;
   document.title = title;
+  // After a new file, bring the options into view; option changes keep the scroll position.
+  if (reveal) {
+    reveal = false;
+    element('settings').scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
 }
 function showProgress(message) {
   const percentage = percent.format(message.percent / 100);
@@ -355,6 +364,7 @@ function choose(inputFile, pasted = false) {
     return error('format');
   info = null;
   file = inputFile;
+  reveal = true;
   element('selected').textContent = inputFile.name || '';
   element('selected').title = inputFile.name || '';
   element('fileSize').textContent = sizeLabel(inputFile.size);
@@ -374,6 +384,17 @@ element('drop').ondrop = (event) => {
   event.preventDefault();
   element('drop').classList.remove('dragging');
   choose(event.dataTransfer.files[0]);
+};
+element('sample').onclick = async (event) => {
+  // Without JavaScript the link downloads the sample; with it, the sample is cleaned in place.
+  event.preventDefault();
+  try {
+    const response = await fetch(event.currentTarget.href);
+    if (!response.ok) throw new Error(response.status);
+    choose(new File([await response.blob()], strings.sampleFile, { type: 'text/csv' }));
+  } catch {
+    error('fail');
+  }
 };
 element('use').onclick = () => {
   const inputFile = new Blob([element('paste').value]);
