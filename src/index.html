@@ -19,237 +19,192 @@
     <script type="application/ld+json">
       @@schema
     </script>
-    <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css" />
-    <link rel="stylesheet" href="/assets/legacy.css" />
+    <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/style.css" />
     <script type="module" src="/assets/js/app.mjs"></script>
   </head>
   <body>
-    <!-- Layout and styles of the first Data Cleaner web app (2024), on the browser-only engine. -->
-    <nav class="navbar fixed-top-custom px-3 navbar-expand navbar-custom" aria-label="Data Cleaner">
-      <div class="container-fluid container-custom">
-        <a href="@@url" class="d-flex flex-row text-decoration-none">
-          <span class="navbar-brand navbar-brand-custom">EASY</span>
-          <span class="navbar-brand navbar-brand-customtwo">DATACLEANER</span>
-        </a>
-        <ul class="navbar-nav ms-auto flex-wrap justify-content-end">
-          <li class="nav-item li-custom nav-optional">
-            <a class="nav-link a-custom" href="@@studio">{{about}}</a>
-          </li>
-          <li class="nav-item li-custom nav-optional">
-            <a class="nav-link a-custom" href="#Learn">{{learn}}</a>
-          </li>
-          <li class="nav-item li-custom nav-optional">
-            <a class="nav-link a-custom" href="#faq">FAQ</a>
-          </li>
-          <li class="nav-item li-custom">
-            <a class="nav-link a-custom" lang="en" href="/">EN</a>
-          </li>
-          <li class="nav-item li-custom">
-            <a class="nav-link a-custom" lang="it" href="/it/">IT</a>
-          </li>
-          <li class="nav-item li-custom">
-            <a class="nav-link a-custom" lang="es" href="/es/">ES</a>
-          </li>
-        </ul>
+    <header class="bar">
+      <div class="wrap bar__in">
+        <div class="brandline">
+          <a href="@@studio" class="studio" aria-label="VT Studio"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#121810"/><path fill="#ecece6" fill-rule="evenodd" transform="translate(32.0 15.26) scale(1.6738)" d="M-13 0H-7.685A2 2 0 0 1 -6.008 0.91L-4.812 2.75H4.812L6.008 0.91A2 2 0 0 1 7.685 0H13L0 20ZM-6.875 4.5H6.875L4.083 8.795A1 1 0 0 0 3.245 7.25H1.5V10.1A1.5 1.5 0 0 0 2.355 11.454L0 15.077L-2.355 11.454A1.5 1.5 0 0 0 -1.5 10.1V7.25H-3.245A1 1 0 0 0 -4.083 8.795Z"/></svg></a>
+          <span class="brandline__sep" aria-hidden="true"></span>
+          <a href="@@url" class="brand"><b>Easy</b>DataCleaner</a>
+        </div>
+        <nav aria-label="Data Cleaner">
+          <a class="nav-optional" href="@@studio">{{about}}</a>
+          <a class="nav-optional" href="#learn">{{learn}}</a>
+          <a class="nav-optional" href="#faq">FAQ</a>
+          <span class="langs">
+            <a lang="en" href="/">EN</a>
+            <a lang="it" href="/it/">IT</a>
+            <a lang="es" href="/es/">ES</a>
+          </span>
+        </nav>
       </div>
-    </nav>
+    </header>
 
     <main>
-      <!--Section input-->
-      <section class="section is-primary" id="input">
-        <div class="container-fluid main-container" id="drop">
-          <h1 class="visually-hidden">Data Cleaner</h1>
-          <p class="visually-hidden">{{intro}}</p>
-          <noscript><p class="text-center">{{js}}</p></noscript>
-          <div class="row justify-content-center align-items-center mb-lg-1">
-            <!--Section input | Left side Form-->
-            <div class="col side-col-custom">
-              <div class="row left-side-row-custom">
-                <label for="encoding" class="form-label label-custom">{{encoding}}</label>
-                <select class="form-select" id="encoding"></select>
+      <section class="bench" id="drop">
+        <h1 class="sr-only">Data Cleaner</h1>
+        <p class="sr-only">{{intro}}</p>
+        <noscript><p class="bench__noscript">{{js}}</p></noscript>
+        <div class="wrap bench__grid">
+          <div class="bench__side bench__side--left enter enter--1">
+            <label class="field">
+              <span>{{encoding}}</span>
+              <select id="encoding"></select>
+            </label>
+            <label class="field">
+              <span>{{separator}}</span>
+              <select id="separator"></select>
+            </label>
+          </div>
+
+          <div class="bench__main enter enter--0">
+            <label class="bench__label" for="paste">{{pasteLabel}}</label>
+            <div class="editor">
+              <textarea id="paste" spellcheck="false" placeholder="{{placeholder}}"></textarea>
+              <div class="editor__drop" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></svg>
+                <span>{{dropRelease}}</span>
               </div>
-              <div class="row left-side-row-custom">
-                <label for="separator" class="form-label label-custom">{{separator}}</label>
-                <select class="form-select" id="separator"></select>
-              </div>
-            </div>
-            <!--Section input | Textarea Form-->
-            <div class="col-8">
-              <label for="paste" class="form-label">{{pasteLabel}}</label>
-              <div class="container-fluid text-input">
-                <textarea
-                  class="form-control"
-                  id="paste"
-                  rows="5"
-                  spellcheck="false"
-                  placeholder="{{placeholder}}"
-                ></textarea>
-              </div>
-            </div>
-            <!--Section input | Right side Form-->
-            <div class="col side-col-custom">
-              <input type="file" id="file" accept=".csv,.tsv,.txt" />
-              <p>
-                {{dropText}}
-                <label for="file" class="button text-button" tabindex="0" id="browse">{{browse}}</label>.
-              </p>
-              <p class="file-info">
-                <span id="selected"></span>
-                <small id="fileSize"></small>
-              </p>
             </div>
           </div>
-          <!--Section input | Buttons Preview e Process-->
-          <div class="row justify-content-center">
-            <div class="d-flex align-items-center justify-content-evenly">
-              <button type="button" class="btn process-btn" id="use">
-                <svg width="32px" height="32px" viewBox="0 0 100 100" aria-hidden="true">
-                  <g stroke="white" stroke-width="6" fill="none">
-                    <path
-                      d="M16,3 h58 a8,8 0 0 1 4,2 L 90,16 a8,8 0 0 1 2,4 v70 a8,8 0 0 1 -8,8 h-68 a8,8 0 0 1 -8,-8 v-79 a8,8 0 0 1 8,-8 Z M75,5 v17 a3,3 0 0 0 3,3 h11 M 28,45 h 44 M 28,58 h 44 M 28,71 h 44"
-                      stroke-linecap="round"
-                    />
-                  </g>
-                  <g class="magnify" stroke="#FDA521">
-                    <circle cx="52" cy="32" r="18" fill="#033043a9" stroke-width="6" />
-                    <line x1="65" y1="45" x2="87" y2="66" stroke-width="8" />
-                    <circle cx="87" cy="66" r="3.499" fill="#FDA521" />
-                  </g>
-                </svg>
-                {{previewButton}}
-              </button>
-              <button type="button" class="btn process-btn" id="process">
-                <svg width="32px" height="32px" viewBox="0 0 24 24" aria-hidden="true">
-                  <g class="arrow1" fill="none" stroke="#fda521" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <line x1="12" y1="3" x2="12" y2="11"></line>
-                    <polyline points="9 8 12 11 15 8"></polyline>
-                  </g>
-                  <g class="arrow2" fill="none" stroke="#fda521" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <line x1="12" y1="3" x2="12" y2="11"></line>
-                    <polyline points="9 8 12 11 15 8"></polyline>
-                  </g>
-                  <g stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                    <path d="M21,13,18.23,4.68A1,1,0,0,0,17.28,4H16"></path>
-                    <path d="M8,4H6.72a1,1,0,0,0-1,.68L3,13"></path>
-                    <path d="M21,13v7a1,1,0,0,1-1,1H4a1,1,0,0,1-1-1V13H8a4,4,0,0,0,8,0Z"></path>
-                  </g>
-                </svg>
-                {{processButton}}
-              </button>
-            </div>
+
+          <div class="bench__side bench__side--right enter enter--2">
+            <svg class="bench__icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM12 11v6m-3-3 3 3 3-3" /></svg>
+            <p>
+              {{dropText}}
+              <label for="file" class="browse" tabindex="0" id="browse">{{browse}}</label>.
+            </p>
+            <input type="file" id="file" accept=".csv,.tsv,.txt" />
+            <p class="file-info">
+              <span id="selected"></span>
+              <small id="fileSize"></small>
+            </p>
+          </div>
+
+          <div class="bench__actions enter enter--3">
+            <button type="button" class="btn btn--ghost" id="use">
+              <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round">
+                  <path d="M16,3 h58 a8,8 0 0 1 4,2 L 90,16 a8,8 0 0 1 2,4 v70 a8,8 0 0 1 -8,8 h-68 a8,8 0 0 1 -8,-8 v-79 a8,8 0 0 1 8,-8 Z M75,5 v17 a3,3 0 0 0 3,3 h11 M 28,45 h 44 M 28,58 h 44 M 28,71 h 44" />
+                </g>
+                <g class="magnify" stroke="#fda521">
+                  <circle cx="52" cy="32" r="18" fill="#063f4a" stroke-width="7" />
+                  <line x1="65" y1="45" x2="87" y2="66" stroke-width="9" stroke-linecap="round" />
+                </g>
+              </svg>
+              {{previewButton}}
+            </button>
+            <button type="button" class="btn btn--primary" id="process">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="arrow1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <line x1="12" y1="3" x2="12" y2="11"></line>
+                  <polyline points="9 8 12 11 15 8"></polyline>
+                </g>
+                <g class="arrow2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <line x1="12" y1="3" x2="12" y2="11"></line>
+                  <polyline points="9 8 12 11 15 8"></polyline>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <path d="M21,13,18.23,4.68A1,1,0,0,0,17.28,4H16"></path>
+                  <path d="M8,4H6.72a1,1,0,0,0-1,.68L3,13"></path>
+                  <path d="M21,13v7a1,1,0,0,1-1,1H4a1,1,0,0,1-1-1V13H8a4,4,0,0,0,8,0Z"></path>
+                </g>
+              </svg>
+              {{processButton}}
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- Section results -->
-      <section class="section is-result" id="results">
-        <div class="container-fluid main-results">
-          <div class="container-fluid result-container">
-            <fieldset id="settings" class="container-fluid table-options" hidden>
-              <legend class="visually-hidden">{{options}}</legend>
-              <h2>{{rawTable}}</h2>
-              <div id="csv-settings">
-                <div class="row justify-content-start g-4">
-                  <div class="col-12 col-md-6 col-lg-3">
-                    <div class="form-check form-switch form-check-reverse">
-                      <input class="form-check-input" type="checkbox" role="switch" id="skipEmpty" checked />
-                      <label class="form-check-label" for="skipEmpty">{{skipEmpty}}</label>
-                    </div>
-                    <div class="form-check form-switch form-check-reverse">
-                      <input class="form-check-input" type="checkbox" role="switch" id="header" checked />
-                      <label class="form-check-label" for="header">{{header}}</label>
-                    </div>
-                    <div class="custom-form">
-                      <label for="head" class="form-label-custom">{{head}}</label>
-                      <input type="number" min="0" value="0" class="form-control" id="head" />
-                    </div>
-                    <div class="custom-form">
-                      <label for="tail" class="form-label-custom">{{tail}}</label>
-                      <input type="number" min="0" value="0" class="form-control" id="tail" />
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6 col-lg-3">
-                    <div class="form-check form-switch form-check-reverse">
-                      <input class="form-check-input" type="checkbox" role="switch" id="trim" checked />
-                      <label class="form-check-label" for="trim">{{trim}}</label>
-                    </div>
-                    <div class="form-check form-switch form-check-reverse">
-                      <input class="form-check-input" type="checkbox" role="switch" id="dedupe" />
-                      <label class="form-check-label" for="dedupe">{{dedupe}}</label>
-                    </div>
-                    <div class="form-check form-switch form-check-reverse">
-                      <input class="form-check-input" type="checkbox" role="switch" id="bom" />
-                      <label class="form-check-label" for="bom">{{bom}}</label>
-                    </div>
-                    <div class="custom-form">
-                      <label for="output" class="form-label-custom">{{output}}</label>
-                      <select class="form-select" id="output">
-                        <option value="">{{same}}</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <h3 class="cleaning-title">{{fillTitle}}</h3>
-                    <table id="columns" class="table">
-                      <thead>
-                        <tr>
-                          <th>{{columnName}}</th>
-                          <th>{{type}}</th>
-                          <th>{{empty}}</th>
-                          <th>{{decimal}}</th>
-                          <th>{{fill}}</th>
-                          <th>{{casing}}</th>
-                        </tr>
-                      </thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-                <div class="row mb-2 mt-3" id="apply-process-btns">
-                  <div class="col text-end">
-                    <button type="button" class="btn apply-btn" id="run">{{run}}</button>
-                  </div>
-                </div>
-              </div>
-              <div class="table-result" id="tableContainer">
-                <h3 class="cleaning-title">{{preview}}</h3>
-                <div class="scroll" tabindex="0">
-                  <table class="table table-striped" id="preview"></table>
-                </div>
-              </div>
-            </fieldset>
+      <section class="results" id="results">
+        <fieldset id="settings" class="wrap" hidden>
+          <legend class="sr-only">{{options}}</legend>
+          <h2 class="results__title">{{rawTable}}</h2>
+          <div class="panel options">
+            <div class="options__col">
+              <label class="switch"><input type="checkbox" role="switch" id="skipEmpty" checked /><span>{{skipEmpty}}</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="header" checked /><span>{{header}}</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="trim" checked /><span>{{trim}}</span></label>
+            </div>
+            <div class="options__col">
+              <label class="switch"><input type="checkbox" role="switch" id="dedupe" /><span>{{dedupe}}</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="bom" /><span>{{bom}}</span></label>
+            </div>
+            <div class="options__col options__fields">
+              <label class="field field--dark"><span>{{head}}</span><input type="number" min="0" value="0" id="head" /></label>
+              <label class="field field--dark"><span>{{tail}}</span><input type="number" min="0" value="0" id="tail" /></label>
+              <label class="field field--dark options__wide"><span>{{output}}</span>
+                <select id="output"><option value="">{{same}}</option></select>
+              </label>
+            </div>
           </div>
-        </div>
+
+          <h3 class="results__sub">{{fillTitle}}</h3>
+          <div class="panel panel--flush">
+            <table id="columns">
+              <thead>
+                <tr>
+                  <th>{{columnName}}</th>
+                  <th>{{type}}</th>
+                  <th>{{empty}}</th>
+                  <th>{{decimal}}</th>
+                  <th>{{fill}}</th>
+                  <th>{{casing}}</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="results__run">
+            <button type="button" class="btn btn--primary btn--big" id="run">{{run}}</button>
+          </div>
+
+          <h3 class="results__sub">{{preview}}</h3>
+          <div class="sheet" tabindex="0"><table id="preview"></table></div>
+        </fieldset>
       </section>
 
-      <section class="section" id="Learn">
-        <div class="learn">
-          <h2>{{how}}</h2>
-          <p>{{guide}}</p>
-          <p>{{guide2}}</p>
-          <h2 id="faq">FAQ</h2>
-          <details>
-            <summary>{{q1}}</summary>
-            <p>{{a1}}</p>
-          </details>
-          <details>
-            <summary>{{q2}}</summary>
-            <p>{{a2}}</p>
-          </details>
-          <details>
-            <summary>{{q3}}</summary>
-            <p>{{a3}}</p>
-          </details>
+      <section class="learn" id="learn">
+        <div class="wrap learn__grid">
+          <div>
+            <h2>{{how}}</h2>
+            <p>{{guide}}</p>
+            <p>{{guide2}}</p>
+          </div>
+          <div>
+            <h2 id="faq">FAQ</h2>
+            <details>
+              <summary>{{q1}}</summary>
+              <p>{{a1}}</p>
+            </details>
+            <details>
+              <summary>{{q2}}</summary>
+              <p>{{a2}}</p>
+            </details>
+            <details>
+              <summary>{{q3}}</summary>
+              <p>{{a3}}</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
     <footer class="foot">
-      <a href="@@studio">{{project}}</a>
-      ·
-      <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a>
-      ·
-      <a href="/LICENSE">MIT</a>
+      <div class="wrap foot__in">
+        <span class="brand brand--light"><b>Easy</b>DataCleaner</span>
+        <span>
+          <a href="@@studio">{{project}}</a>
+          ·
+          <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a>
+          ·
+          <a href="/LICENSE">MIT</a>
+        </span>
+      </div>
     </footer>
     <aside aria-live="polite" id="toast" hidden>
       <strong id="headline"></strong>
@@ -259,11 +214,11 @@
         <summary>{{details}}</summary>
         <ul></ul>
       </details>
-      <div class="toast-actions">
-        <button id="cancel" class="btn btn-light" type="button">{{cancel}}</button>
-        <button id="notify" class="btn btn-light" type="button">{{notify}}</button>
-        <a id="download" class="btn yellow-btn" hidden>{{download}}</a>
-        <button id="close" class="btn btn-light" type="button" hidden>{{close}}</button>
+      <div class="toast__actions">
+        <button id="cancel" class="btn btn--soft" type="button">{{cancel}}</button>
+        <button id="notify" class="btn btn--soft" type="button">{{notify}}</button>
+        <a id="download" class="btn btn--primary" hidden>{{download}}</a>
+        <button id="close" class="btn btn--soft" type="button" hidden>{{close}}</button>
       </div>
     </aside>
   </body>

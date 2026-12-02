@@ -75,14 +75,14 @@
   "Tipo": "Tipo",
   "Colonna": "Columna",
   "Dettagli": "Detalles",
-  "CHI SIAMO": "QUIÉNES SOMOS",
-  "GUIDA": "GUÍA",
   "Dati CSV": "Datos CSV",
   "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "nombre;apellido;ciudad;importe\nLucía;García;Madrid;1250,00",
   "Trascina un file valido. Incolla un CSV o": "Suelta un archivo válido. Pega un CSV o",
   "sfoglia": "explora",
-  "ANTEPRIMA": "VISTA PREVIA",
-  "PULISCI": "PROCESAR",
   "Dati grezzi": "Datos sin procesar",
-  "Metodo di pulizia per colonna": "Método de limpieza por columna"
+  "Metodo di pulizia per colonna": "Método de limpieza por columna",
+  "Chi siamo": "Quiénes somos",
+  "Guida": "Guía",
+  "Pulisci": "Procesar",
+  "Rilascia il file qui": "Suelta el archivo aquí"
 }

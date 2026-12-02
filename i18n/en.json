@@ -75,14 +75,14 @@
   "Tipo": "Type",
   "Colonna": "Column",
   "Dettagli": "Details",
-  "CHI SIAMO": "ABOUT US",
-  "GUIDA": "LEARN",
   "Dati CSV": "CSV Data",
   "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "name;surname;city;amount\nJane;Smith;London;1250.00",
   "Trascina un file valido. Incolla un CSV o": "Drop a valid file. Paste in a CSV or",
   "sfoglia": "browse",
-  "ANTEPRIMA": "PREVIEW",
-  "PULISCI": "PROCESS",
   "Dati grezzi": "Raw Data Table",
-  "Metodo di pulizia per colonna": "Cleaning method per column"
+  "Metodo di pulizia per colonna": "Cleaning method per column",
+  "Chi siamo": "About us",
+  "Guida": "Learn",
+  "Pulisci": "Process",
+  "Rilascia il file qui": "Release to load the file"
 }

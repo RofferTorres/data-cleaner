@@ -75,14 +75,14 @@
   "Tipo": "Tipo",
   "Colonna": "Colonna",
   "Dettagli": "Dettagli",
-  "CHI SIAMO": "CHI SIAMO",
-  "GUIDA": "GUIDA",
   "Dati CSV": "Dati CSV",
   "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00": "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00",
   "Trascina un file valido. Incolla un CSV o": "Trascina un file valido. Incolla un CSV o",
   "sfoglia": "sfoglia",
-  "ANTEPRIMA": "ANTEPRIMA",
-  "PULISCI": "PULISCI",
   "Dati grezzi": "Dati grezzi",
-  "Metodo di pulizia per colonna": "Metodo di pulizia per colonna"
+  "Metodo di pulizia per colonna": "Metodo di pulizia per colonna",
+  "Chi siamo": "Chi siamo",
+  "Guida": "Guida",
+  "Pulisci": "Pulisci",
+  "Rilascia il file qui": "Rilascia il file qui"
 }

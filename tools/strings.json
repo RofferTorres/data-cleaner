@@ -75,14 +75,15 @@
   "type": "Tipo",
   "columnName": "Colonna",
   "details": "Dettagli",
-  "about": "CHI SIAMO",
-  "learn": "GUIDA",
+  "about": "Chi siamo",
+  "learn": "Guida",
   "pasteLabel": "Dati CSV",
   "placeholder": "nome;cognome;città;importo\nGiulia;Rossi;Torino;1250,00",
   "dropText": "Trascina un file valido. Incolla un CSV o",
   "browse": "sfoglia",
-  "previewButton": "ANTEPRIMA",
-  "processButton": "PULISCI",
+  "previewButton": "Anteprima",
+  "processButton": "Pulisci",
   "rawTable": "Dati grezzi",
-  "fillTitle": "Metodo di pulizia per colonna"
+  "fillTitle": "Metodo di pulizia per colonna",
+  "dropRelease": "Rilascia il file qui"
 }
