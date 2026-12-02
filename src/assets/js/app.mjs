@@ -362,6 +362,8 @@ function choose(inputFile, pasted = false) {
   launch('sample', readOptions());
 }
 element('file').onchange = (event) => choose(event.target.files[0]);
+// The strings load with a top-level await, so a file picked before this point has no handler yet.
+if (element('file').files[0]) choose(element('file').files[0]);
 element('drop').ondragover = (event) => {
   event.preventDefault();
   element('drop').classList.add('dragging');

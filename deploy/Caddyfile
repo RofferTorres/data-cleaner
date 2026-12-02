@@ -8,7 +8,7 @@
 	root * /srv
 	encode gzip
 	header {
-		Cache-Control "no-cache"
+		Cache-Control "no-cache, no-transform"
 		Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
