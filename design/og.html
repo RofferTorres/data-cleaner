@@ -4,29 +4,35 @@
 <meta charset="utf-8">
 <style>
   @font-face {
-    font-family: Archivo;
-    src: url("../src/assets/fonts/archivo-latin.woff2") format("woff2");
+    font-family: Geist;
+    src: url("../src/assets/fonts/geist-latin.woff2") format("woff2");
     font-weight: 100 900;
   }
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { background: #ecece6; color: #121810; font-family: Archivo, sans-serif; position: relative; }
-  .text { position: absolute; left: 72px; top: 68px; bottom: 64px; width: 560px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { font-size: 24px; font-weight: 700; }
-  h1 { font-size: 96px; font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; }
-  p { margin-top: 26px; font-size: 32px; line-height: 1.2; color: #4a4a44; }
-  .foot { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; }
-  .foot i { width: 34px; height: 4px; background: #a8070c; }
-  .shot { position: absolute; left: 680px; top: 92px; width: 900px; height: 600px; background: url("app-en.png") 0 0 / 1440px auto no-repeat; box-shadow: 0 18px 60px #12181026; }
+  body { background: #0a7273; color: #fff; font-family: Geist, sans-serif; position: relative; }
+  .text { position: absolute; left: 72px; top: 64px; bottom: 64px; width: 560px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 18px; font-size: 26px; letter-spacing: -0.02em; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand i { width: 2px; height: 30px; background: rgb(255 255 255 / 0.4); }
+  .brand b { font-weight: 800; margin-right: 5px; }
+  h1 { font-size: 70px; font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; }
+  p { margin-top: 24px; font-size: 30px; line-height: 1.25; color: rgb(255 255 255 / 0.88); }
+  .foot { font-size: 22px; font-weight: 600; color: #fda521; }
+  .shot { position: absolute; left: 680px; top: 92px; width: 760px; height: 560px; border-radius: 18px; background: url("app-en.png") -430px -128px / 1584px auto no-repeat; box-shadow: 0 30px 80px rgb(3 48 67 / 0.45); }
 </style>
 <body>
   <div class="shot"></div>
   <div class="text">
-    <div class="brand">VT Studio</div>
-    <div>
-      <h1>Data Cleaner</h1>
-      <p>Clean CSV files up to 3&nbsp;GB. Your data stays on your device.</p>
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#121810"/><path fill="#ecece6" fill-rule="evenodd" transform="translate(32.0 15.26) scale(1.6738)" d="M-13 0H-7.685A2 2 0 0 1 -6.008 0.91L-4.812 2.75H4.812L6.008 0.91A2 2 0 0 1 7.685 0H13L0 20ZM-6.875 4.5H6.875L4.083 8.795A1 1 0 0 0 3.245 7.25H1.5V10.1A1.5 1.5 0 0 0 2.355 11.454L0 15.077L-2.355 11.454A1.5 1.5 0 0 0 -1.5 10.1V7.25H-3.245A1 1 0 0 0 -4.083 8.795Z"/></svg>
+      <i></i>
+      <span><b>Easy</b>DataCleaner</span>
     </div>
-    <div class="foot"><i></i>datacleaner.vtstudio.dev · open source</div>
+    <div>
+      <h1>Clean CSV files in your browser</h1>
+      <p>Up to 3&nbsp;GB. Your data stays on your device.</p>
+    </div>
+    <div class="foot">datacleaner.vtstudio.dev · open source</div>
   </div>
 </body>
