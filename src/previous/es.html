@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Cleaner · Opciones de limpieza</title>
+    <meta name="description" content="Limpia archivos CSV, TSV y TXT de hasta 3 GB. Los datos se quedan en tu dispositivo." />
+    <meta name="theme-color" content="#0a7273" />
+    <link rel="canonical" href="https://datacleaner.vtstudio.dev/es/" />
+    <link rel="alternate" hreflang="en" href="https://datacleaner.vtstudio.dev/">
+<link rel="alternate" hreflang="it" href="https://datacleaner.vtstudio.dev/it/">
+<link rel="alternate" hreflang="es" href="https://datacleaner.vtstudio.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://datacleaner.vtstudio.dev/">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Data Cleaner · Opciones de limpieza" />
+    <meta property="og:description" content="Limpia archivos CSV, TSV y TXT de hasta 3 GB. Los datos se quedan en tu dispositivo." />
+    <meta property="og:url" content="https://datacleaner.vtstudio.dev/es/" />
+    <meta
+      property="og:image"
+      content="https://datacleaner.vtstudio.dev/og.png"
+    />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "Data Cleaner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VT Studio", "url": "https://vtstudio.dev"}}
+    </script>
+    <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/style-previous.css" />
+    <script type="module" src="/assets/js/app.mjs"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap bar__in">
+        <div class="brandline">
+          <a href="https://vtstudio.dev/es/" class="studio" aria-label="VT Studio"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#121810"/><path fill="#ecece6" fill-rule="evenodd" transform="translate(32.0 15.26) scale(1.6738)" d="M-13 0H-7.685A2 2 0 0 1 -6.008 0.91L-4.812 2.75H4.812L6.008 0.91A2 2 0 0 1 7.685 0H13L0 20ZM-6.875 4.5H6.875L4.083 8.795A1 1 0 0 0 3.245 7.25H1.5V10.1A1.5 1.5 0 0 0 2.355 11.454L0 15.077L-2.355 11.454A1.5 1.5 0 0 0 -1.5 10.1V7.25H-3.245A1 1 0 0 0 -4.083 8.795Z"/></svg></a>
+          <span class="brandline__sep" aria-hidden="true"></span>
+          <a href="https://datacleaner.vtstudio.dev/es/" class="brand"><b>Easy</b>DataCleaner</a>
+        </div>
+        <nav aria-label="Data Cleaner">
+          <a class="nav-optional" href="https://vtstudio.dev/es/">Quiénes somos</a>
+          <a class="nav-optional" href="#learn">Guía</a>
+          <a class="nav-optional" href="#faq">FAQ</a>
+          <span class="langs">
+            <a lang="en" href="/">EN</a>
+            <a lang="it" href="/it/">IT</a>
+            <a aria-current="page" lang="es" href="/es/">ES</a>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="bench" id="drop">
+        <h1 class="sr-only">Data Cleaner</h1>
+        <p class="sr-only">Limpia archivos CSV, TSV y TXT de hasta 3 GB. Los datos se quedan en tu dispositivo.</p>
+        <noscript><p class="bench__noscript">Activa JavaScript para limpiar un archivo.</p></noscript>
+        <div class="wrap bench__grid">
+          <div class="bench__side bench__side--left enter enter--1">
+            <label class="field">
+              <span>Codificación</span>
+              <select id="encoding"></select>
+            </label>
+            <label class="field">
+              <span>Delimitador de entrada</span>
+              <select id="separator"></select>
+            </label>
+          </div>
+
+          <div class="bench__main enter enter--0">
+            <label class="bench__label" for="paste">Datos CSV</label>
+            <div class="editor">
+              <textarea id="paste" spellcheck="false" placeholder="nombre;apellido;ciudad;importe
+Lucía;García;Madrid;1250,00"></textarea>
+              <div class="editor__drop" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></svg>
+                <span>Suelta el archivo aquí</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench__side bench__side--right enter enter--2">
+            <svg class="bench__icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM12 11v6m-3-3 3 3 3-3" /></svg>
+            <p>
+              Suelta un archivo válido. Pega un CSV o
+              <label for="file" class="browse" tabindex="0" id="browse">explora</label>.
+            </p>
+            <input type="file" id="file" accept=".csv,.tsv,.txt" />
+            <p class="file-info">
+              <span id="selected"></span>
+              <small id="fileSize"></small>
+            </p>
+          </div>
+
+          <div class="bench__actions enter enter--3">
+            <button type="button" class="btn btn--ghost" id="use">
+              <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round">
+                  <path d="M16,3 h58 a8,8 0 0 1 4,2 L 90,16 a8,8 0 0 1 2,4 v70 a8,8 0 0 1 -8,8 h-68 a8,8 0 0 1 -8,-8 v-79 a8,8 0 0 1 8,-8 Z M75,5 v17 a3,3 0 0 0 3,3 h11 M 28,45 h 44 M 28,58 h 44 M 28,71 h 44" />
+                </g>
+                <g class="magnify" stroke="#fda521">
+                  <circle cx="52" cy="32" r="18" fill="#063f4a" stroke-width="7" />
+                  <line x1="65" y1="45" x2="87" y2="66" stroke-width="9" stroke-linecap="round" />
+                </g>
+              </svg>
+              Vista previa
+            </button>
+            <button type="button" class="btn btn--primary" id="process">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="arrow1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <line x1="12" y1="3" x2="12" y2="11"></line>
+                  <polyline points="9 8 12 11 15 8"></polyline>
+                </g>
+                <g class="arrow2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <line x1="12" y1="3" x2="12" y2="11"></line>
+                  <polyline points="9 8 12 11 15 8"></polyline>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                  <path d="M21,13,18.23,4.68A1,1,0,0,0,17.28,4H16"></path>
+                  <path d="M8,4H6.72a1,1,0,0,0-1,.68L3,13"></path>
+                  <path d="M21,13v7a1,1,0,0,1-1,1H4a1,1,0,0,1-1-1V13H8a4,4,0,0,0,8,0Z"></path>
+                </g>
+              </svg>
+              Procesar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="results" id="results">
+        <fieldset id="settings" class="wrap" hidden>
+          <legend class="sr-only">Opciones de limpieza</legend>
+          <h2 class="results__title">Datos sin procesar</h2>
+          <div class="panel options">
+            <div class="options__col">
+              <label class="switch"><input type="checkbox" role="switch" id="skipEmpty" checked /><span>Omitir filas vacías</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="header" checked /><span>Primera fila como encabezado</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="trim" checked /><span>Quitar espacios en los extremos</span></label>
+            </div>
+            <div class="options__col">
+              <label class="switch"><input type="checkbox" role="switch" id="dedupe" /><span>Eliminar duplicados</span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="bom" /><span>Añadir BOM para Excel</span></label>
+            </div>
+            <div class="options__col options__fields">
+              <label class="field field--dark"><span>Omitir filas iniciales</span><input type="number" min="0" value="0" id="head" /></label>
+              <label class="field field--dark"><span>Omitir filas finales</span><input type="number" min="0" value="0" id="tail" /></label>
+              <label class="field field--dark options__wide"><span>Delimitador de salida</span>
+                <select id="output"><option value="">Igual que la entrada</option></select>
+              </label>
+            </div>
+          </div>
+
+          <h3 class="results__sub">Método de limpieza por columna</h3>
+          <div class="panel panel--flush">
+            <table id="columns">
+              <thead>
+                <tr>
+                  <th>Columna</th>
+                  <th>Tipo</th>
+                  <th>Vacíos en la muestra</th>
+                  <th>Separador decimal</th>
+                  <th>Rellenar campos vacíos</th>
+                  <th>Mayúsculas y minúsculas</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="results__run">
+            <button type="button" class="btn btn--primary btn--big" id="run">Limpiar archivo</button>
+          </div>
+
+          <h3 class="results__sub">Vista previa</h3>
+          <div class="sheet" tabindex="0"><table id="preview"></table></div>
+        </fieldset>
+      </section>
+
+      <section class="learn" id="learn">
+        <div class="wrap learn__grid">
+          <div>
+            <h2>Cómo funciona</h2>
+            <p>Revisa la codificación y los delimitadores en la vista previa. Usa la primera fila como encabezado, quita espacios u omite filas vacías, iniciales o finales.</p>
+            <p>Cambia las mayúsculas y minúsculas o rellena los vacíos con un valor fijo o estadístico por columna. Los duplicados se comparan después de la limpieza.</p>
+            <p class="cta"><a href="https://vtstudio.dev/es/">¿Datos más complejos o una limpieza cada semana? VT Studio lo automatiza por ti.</a></p>
+          </div>
+          <div>
+            <h2 id="faq">FAQ</h2>
+            <details>
+              <summary>¿Adónde va mi archivo?</summary>
+              <p>El navegador lee el archivo en tu dispositivo y guarda el resultado localmente.</p>
+            </details>
+            <details>
+              <summary>¿Qué tamaño puede tener el archivo?</summary>
+              <p>Hasta 3 GB. Si el navegador no puede guardar el resultado en disco, hasta 1 GB. La mediana, la moda y los duplicados pueden usar como máximo 1,5 GB de memoria.</p>
+            </details>
+            <details>
+              <summary>¿Cómo abro el resultado en Excel?</summary>
+              <p>Elige el delimitador de salida y activa el BOM para que Excel reconozca UTF-8.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <span class="brand brand--light"><b>Easy</b>DataCleaner</span>
+        <span>
+          <a href="https://vtstudio.dev/es/">Un proyecto de VT Studio</a>
+          ·
+          <a href="https://github.com/RofferTorres/data-cleaner">GitHub</a>
+          ·
+          <a href="/LICENSE">MIT</a>
+        </span>
+      </div>
+    </footer>
+    <aside aria-live="polite" id="toast" hidden>
+      <strong id="headline"></strong>
+      <progress id="progress" max="100" aria-label="Limpieza"></progress>
+      <p id="status"></p>
+      <details hidden id="details">
+        <summary>Detalles</summary>
+        <ul></ul>
+      </details>
+      <div class="toast__actions">
+        <button id="cancel" class="btn btn--soft" type="button">Cancelar</button>
+        <button id="notify" class="btn btn--soft" type="button">Avisarme cuando esté listo</button>
+        <a id="download" class="btn btn--primary" hidden>Descargar</a>
+        <button id="close" class="btn btn--soft" type="button" hidden>Cerrar</button>
+      </div>
+    </aside>
+  </body>
+</html>

@@ -1,6 +1,5 @@
 """Generate and validate the three static pages and their dictionaries."""
 
-import datetime
 import html
 import json
 from pathlib import Path
@@ -12,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 ORIGIN = 'https://datacleaner.vtstudio.dev'
 PATHS = {'en': '/', 'it': '/it/', 'es': '/es/'}
+# Update a date only when that page changes: search engines read it as a change signal.
+LASTMOD = {'en': '2026-12-18', 'it': '2026-12-18', 'es': '2026-12-23'}
 SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -77,12 +78,17 @@ def write_pages(template, locales):
     }
     for key, value in replacements.items():
       page = page.replace('@@' + key, value)
+    # A page in src/previous/ replaces the generated one: /es/ is back to its 2 December
+    # version to compare search rankings with /it/. Delete it and assets/style-previous.css to undo.
+    previous = ROOT / f'src/previous/{lang}.html'
+    if previous.exists():
+      page = previous.read_text()
     (folder / 'index.html').write_text(page)
     dictionary = json.dumps(strings, ensure_ascii=False, indent=2)
     (DIST / f'assets/js/{lang}.mjs').write_text(f'export default {dictionary};\n')
     url = ET.SubElement(sitemap, 'url')
     ET.SubElement(url, 'loc').text = ORIGIN + path
-    ET.SubElement(url, 'lastmod').text = datetime.date.today().isoformat()
+    ET.SubElement(url, 'lastmod').text = LASTMOD[lang]
   ET.ElementTree(sitemap).write(DIST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
