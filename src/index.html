@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Data Cleaner · {{options}}</title>
-    <meta name="description" content="{{intro}}" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{metaDesc}}" />
     <meta name="theme-color" content="#0a7273" />
     <link rel="canonical" href="@@url" />
     @@alternates
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Data Cleaner · {{options}}" />
-    <meta property="og:description" content="{{intro}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{metaDesc}}" />
     <meta property="og:url" content="@@url" />
     <meta
       property="og:image"
@@ -29,12 +29,13 @@
         <div class="brandline">
           <a href="@@studio" class="studio" aria-label="VT Studio"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#121810"/><path fill="#ecece6" fill-rule="evenodd" transform="translate(32.0 15.26) scale(1.6738)" d="M-13 0H-7.685A2 2 0 0 1 -6.008 0.91L-4.812 2.75H4.812L6.008 0.91A2 2 0 0 1 7.685 0H13L0 20ZM-6.875 4.5H6.875L4.083 8.795A1 1 0 0 0 3.245 7.25H1.5V10.1A1.5 1.5 0 0 0 2.355 11.454L0 15.077L-2.355 11.454A1.5 1.5 0 0 0 -1.5 10.1V7.25H-3.245A1 1 0 0 0 -4.083 8.795Z"/></svg></a>
           <span class="brandline__sep" aria-hidden="true"></span>
-          <a href="@@url" class="brand"><b>Easy</b>DataCleaner</a>
+          <a href="@@url" class="brand"><b>Data</b>Cleaner</a>
         </div>
         <nav aria-label="Data Cleaner">
           <a class="nav-optional" href="@@studio">{{about}}</a>
           <a class="nav-optional" href="#learn">{{learn}}</a>
           <a class="nav-optional" href="#faq">FAQ</a>
+          <a class="nav-optional" href="#changelog">{{changeTitle}}</a>
           <span class="langs">
             <a lang="en" href="/">EN</a>
             <a lang="it" href="/it/">IT</a>
@@ -46,8 +47,10 @@
 
     <main>
       <section class="bench" id="drop">
-        <h1 class="sr-only">Data Cleaner</h1>
-        <p class="sr-only">{{intro}}</p>
+        <div class="wrap bench__head enter enter--0">
+          <h1>{{h1}}</h1>
+          <p>{{intro}}</p>
+        </div>
         <noscript><p class="bench__noscript">{{js}}</p></noscript>
         <div class="wrap bench__grid">
           <div class="bench__side bench__side--left enter enter--1">
@@ -169,16 +172,51 @@
         </fieldset>
       </section>
 
-      <section class="learn" id="learn">
-        <div class="wrap learn__grid">
-          <div>
-            <h2>{{how}}</h2>
-            <p>{{guide}}</p>
-            <p>{{guide2}}</p>
-            <p class="cta"><a href="@@studio">{{cta}}</a></p>
+      <section class="about" id="about">
+        <div class="wrap">
+          <div class="about__grid">
+            <div>
+              <h2>{{whatTitle}}</h2>
+              <p class="lead">{{whatText}}</p>
+            </div>
+            <div>
+              <h3>{{whyTitle}}</h3>
+              <p>{{whyText}}</p>
+            </div>
           </div>
-          <div>
-            <h2 id="faq">FAQ</h2>
+          <ul class="trust">
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-8.5 15a12 12 0 0 1-8.5-15a12 12 0 0 0 8.5-3"/><path d="m9 12 2 2 4-4"/></svg><div><strong>{{t1Title}}</strong><span>{{t1}}</span></div></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg><div><strong>{{t2Title}}</strong><span>{{t2}}</span></div></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428a5 5 0 1 1 7.5-6.566 5 5 0 1 1 7.5 6.572"/></svg><div><strong>{{t3Title}}</strong><span>{{t3}}</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="guide" id="learn">
+        <div class="wrap">
+          <h2>{{how}}</h2>
+          <ol class="steps">
+            <li><strong>{{s1Title}}</strong><p>{{s1}}</p></li>
+            <li><strong>{{s2Title}}</strong><p>{{guide}}</p></li>
+            <li><strong>{{s3Title}}</strong><p>{{guide2}}</p></li>
+          </ol>
+          <h2 class="guide__sub">{{fixTitle}}</h2>
+          <ul class="fixes">
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/></svg><span>{{fix1}}</span></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/></svg><span>{{fix2}}</span></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>{{fix3}}</span></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg><span>{{fix4}}</span></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="17.5" cy="15.5" r="3.5"/><path d="M3 19V8.5a3.5 3.5 0 0 1 7 0V19M3 13h7M21 12v7"/></svg><span>{{fix5}}</span></li>
+            <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m7 8-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/></svg><span>{{fix6}}</span></li>
+          </ul>
+          <p class="cta"><a href="@@studio">{{cta}}</a></p>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>FAQ</h2>
+          <div class="faq__list">
             <details>
               <summary>{{q1}}</summary>
               <p>{{a1}}</p>
@@ -191,13 +229,60 @@
               <summary>{{q3}}</summary>
               <p>{{a3}}</p>
             </details>
+            <details>
+              <summary>{{q4}}</summary>
+              <p>{{a4}}</p>
+            </details>
+            <details>
+              <summary>{{q5}}</summary>
+              <p>{{a5}}</p>
+            </details>
+            <details>
+              <summary>{{q6}}</summary>
+              <p>{{a6}}</p>
+            </details>
+            <details>
+              <summary>{{q7}}</summary>
+              <p>{{a7}}</p>
+            </details>
+            <details>
+              <summary>{{q8}}</summary>
+              <p>{{a8}}</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="news">
+        <div class="wrap news__grid">
+          <div class="changelog">
+            <h2 id="changelog">{{changeTitle}}</h2>
+            <h3>{{month1}}</h3>
+            <ul>
+              <li>{{c1}}</li>
+              <li>{{c2}}</li>
+              <li>{{c3}}</li>
+            </ul>
+            <h3>{{month2}}</h3>
+            <ul>
+              <li>{{c4}}</li>
+            </ul>
+          </div>
+          <div>
+            <h2>{{refsTitle}}</h2>
+            <ul class="links">
+              <li><a href="https://www.rfc-editor.org/rfc/rfc4180" rel="noopener"><span>{{ref1}}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Data_cleansing" rel="noopener"><span>{{ref2}}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Byte_order_mark" rel="noopener"><span>{{ref3}}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></a></li>
+              <li><a href="https://github.com/RofferTorres/data-cleaner" rel="noopener"><span>{{ref4}}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17 7 7 17M8 7h9v9"/></svg></a></li>
+            </ul>
           </div>
         </div>
       </section>
     </main>
     <footer class="foot">
       <div class="wrap foot__in">
-        <span class="brand brand--light"><b>Easy</b>DataCleaner</span>
+        <span class="brand brand--light"><b>Data</b>Cleaner</span>
         <span>
           <a href="@@studio">{{project}}</a>
           ·

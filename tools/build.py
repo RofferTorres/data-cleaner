@@ -26,6 +26,17 @@ SCHEMA = {
 }
 
 
+def schema_for(lang, path, strings):
+  return {
+    **SCHEMA,
+    'url': ORIGIN + path,
+    'description': strings['metaDesc'],
+    'inLanguage': lang,
+    'screenshot': ORIGIN + '/og.png',
+    'featureList': [strings[f'fix{n}'] for n in range(1, 7)],
+  }
+
+
 def read_locales(template):
   keys = json.loads((ROOT / 'tools/strings.json').read_text())
   scripts = '\n'.join(path.read_text() for path in (ROOT / 'src/assets/js').glob('*.mjs'))
@@ -61,7 +72,8 @@ def write_pages(template, locales):
     page = re.sub(r'{{(\w+)}}', lambda match: html.escape(strings[match[1]]), page)
     replacements = {
       'lang': lang, 'url': ORIGIN + path, 'alternates': alternates,
-      'schema': json.dumps(SCHEMA), 'studio': 'https://vtstudio.dev' + path,
+      'schema': json.dumps(schema_for(lang, path, strings), ensure_ascii=False),
+      'studio': 'https://vtstudio.dev' + path,
     }
     for key, value in replacements.items():
       page = page.replace('@@' + key, value)
